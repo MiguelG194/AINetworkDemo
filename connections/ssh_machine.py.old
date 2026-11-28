@@ -1,0 +1,83 @@
+import paramiko
+
+
+class SSHManager:
+    def __init__(self, configs):
+        self.configs = configs
+        self.connections = {}
+
+    def _is_connected(self, name) -> bool:
+        client = self.connections.get(name)
+        if not client:
+            return False
+        transport = client.get_transport()
+        return transport is not None and transport.is_active()
+
+    def connect(self, name, timeout=5):
+        if name not in self.configs:
+            raise KeyError(f"No configuration found for device '{name}'")
+
+        # Clean up stale connection if one exists
+        self.disconnect(name)
+
+        config = self.configs[name]
+        client = paramiko.SSHClient()
+        client.load_system_host_keys()
+        client.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+
+        client.connect(
+            hostname=config.host,
+            username=config.username,
+            password=config.password,
+            timeout=timeout,
+        )
+
+        self.connections[name] = client
+
+    def get_connection(self, name):
+        if not self._is_connected(name):
+            self.connect(name)
+        return self.connections[name]
+
+    def execute_command(self, name, command):
+        # Automatically connect on demand if not already connected
+        if not self._is_connected(name):
+            self.connect(name)
+
+        client = self.connections[name]
+        stdin, stdout, stderr = client.exec_command(command)
+
+        output = stdout.read().decode()
+        error = stderr.read().decode()
+        exit_code = stdout.channel.recv_exit_status()
+
+        return {
+            "output": output,
+            "error": error,
+            "exit_code": exit_code,
+        }
+
+    def test_connection(self, name) -> str:
+        """Forces a fresh connection and runs a quick check for the UI."""
+        self.disconnect(name)
+        self.connect(name)
+        result = self.run_command(name, "echo Connection successful && uname -a")
+        if result["exit_code"] != 0:
+            raise RuntimeError(result["error"] or "SSH test command failed")
+        return result["output"].strip()
+
+    def reload_configs(self, new_configs):
+        """Called when devices are added or deleted in the UI."""
+        self.disconnect_all()
+        self.configs = new_configs
+
+    def disconnect(self, name):
+        if name in self.connections:
+            try:
+                self.connections[name].close()
+            finally:
+                del self.connections[name]
+
+    def disconnect_all(self):
+        for name in list(self.connections):
+            self.disconnect(name)

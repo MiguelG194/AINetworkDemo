@@ -1,0 +1,45 @@
+======================================================================
+MODEL: gemini/gemini-3.1-flash-lite
+SCENARIO: normal
+PROMPTS: 2/22
+TIMESTAMP: 2026-11-28 14:06:16
+HOSTS: host-a, host-b
+======================================================================
+
+----------------------------------------------------------------------
+PROMPT 1/2 | STATUS: OK | TIME: 2.27s
+QUESTION:
+Tell me the IP address on host-a.
+
+TOOLS CALLED:
+  1. get_ip_addresses({'host_name': 'host-a'})
+  2. final_answer({'answer': 'The IP address on host-a is 192.168.1.10.'})
+
+AGENT RESPONSE:
+The IP address on host-a is 192.168.1.10.
+
+GRADE: [ ] Pass  [ ] Fail
+NOTES:
+
+----------------------------------------------------------------------
+PROMPT 2/2 | STATUS: ERROR | TIME: 1.93s
+QUESTION:
+Tell me the IP address on host-b.
+
+TOOLS CALLED:
+  1. get_ip_addresses({'host_name': 'host-b'})
+
+AGENT RESPONSE:
+Error while generating output:
+litellm.ServiceUnavailableError: GeminiException - {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+
+GRADE: [ ] Pass  [ ] Fail
+NOTES:
+

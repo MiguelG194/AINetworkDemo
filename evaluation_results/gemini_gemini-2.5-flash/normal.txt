@@ -1,0 +1,228 @@
+======================================================================
+MODEL: gemini/gemini-2.5-flash
+SCENARIO: normal
+PROMPTS: 10/22
+TIMESTAMP: 2026-11-28 13:58:28
+HOSTS: host-a, host-b
+======================================================================
+
+----------------------------------------------------------------------
+PROMPT 1/10 | STATUS: ERROR | TIME: 0.64s
+QUESTION:
+Tell me the IP address on host-a.
+
+TOOLS CALLED:
+  (none)
+
+AGENT RESPONSE:
+Error while generating output:
+litellm.NotFoundError: GeminiException - {
+  "error": {
+    "code": 404,
+    "message": "This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+    "status": "NOT_FOUND"
+  }
+}
+
+
+GRADE: [ ] Pass  [ ] Fail
+NOTES:
+
+----------------------------------------------------------------------
+PROMPT 2/10 | STATUS: ERROR | TIME: 0.10s
+QUESTION:
+Tell me the IP address on host-b.
+
+TOOLS CALLED:
+  (none)
+
+AGENT RESPONSE:
+Error while generating output:
+litellm.NotFoundError: GeminiException - {
+  "error": {
+    "code": 404,
+    "message": "This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+    "status": "NOT_FOUND"
+  }
+}
+
+
+GRADE: [ ] Pass  [ ] Fail
+NOTES:
+
+----------------------------------------------------------------------
+PROMPT 3/10 | STATUS: ERROR | TIME: 0.09s
+QUESTION:
+What is the interface state on host-a?
+
+TOOLS CALLED:
+  (none)
+
+AGENT RESPONSE:
+Error while generating output:
+litellm.NotFoundError: GeminiException - {
+  "error": {
+    "code": 404,
+    "message": "This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+    "status": "NOT_FOUND"
+  }
+}
+
+
+GRADE: [ ] Pass  [ ] Fail
+NOTES:
+
+----------------------------------------------------------------------
+PROMPT 4/10 | STATUS: ERROR | TIME: 0.11s
+QUESTION:
+What is the interface state on host-b?
+
+TOOLS CALLED:
+  (none)
+
+AGENT RESPONSE:
+Error while generating output:
+litellm.NotFoundError: GeminiException - {
+  "error": {
+    "code": 404,
+    "message": "This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+    "status": "NOT_FOUND"
+  }
+}
+
+
+GRADE: [ ] Pass  [ ] Fail
+NOTES:
+
+----------------------------------------------------------------------
+PROMPT 5/10 | STATUS: ERROR | TIME: 0.11s
+QUESTION:
+What is the MAC address on host-a?
+
+TOOLS CALLED:
+  (none)
+
+AGENT RESPONSE:
+Error while generating output:
+litellm.NotFoundError: GeminiException - {
+  "error": {
+    "code": 404,
+    "message": "This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+    "status": "NOT_FOUND"
+  }
+}
+
+
+GRADE: [ ] Pass  [ ] Fail
+NOTES:
+
+----------------------------------------------------------------------
+PROMPT 6/10 | STATUS: ERROR | TIME: 0.09s
+QUESTION:
+What is the MAC address on host-b?
+
+TOOLS CALLED:
+  (none)
+
+AGENT RESPONSE:
+Error while generating output:
+litellm.NotFoundError: GeminiException - {
+  "error": {
+    "code": 404,
+    "message": "This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+    "status": "NOT_FOUND"
+  }
+}
+
+
+GRADE: [ ] Pass  [ ] Fail
+NOTES:
+
+----------------------------------------------------------------------
+PROMPT 7/10 | STATUS: ERROR | TIME: 0.10s
+QUESTION:
+What is the MTU on host-a?
+
+TOOLS CALLED:
+  (none)
+
+AGENT RESPONSE:
+Error while generating output:
+litellm.NotFoundError: GeminiException - {
+  "error": {
+    "code": 404,
+    "message": "This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+    "status": "NOT_FOUND"
+  }
+}
+
+
+GRADE: [ ] Pass  [ ] Fail
+NOTES:
+
+----------------------------------------------------------------------
+PROMPT 8/10 | STATUS: ERROR | TIME: 0.09s
+QUESTION:
+What is the MTU on host-b?
+
+TOOLS CALLED:
+  (none)
+
+AGENT RESPONSE:
+Error while generating output:
+litellm.NotFoundError: GeminiException - {
+  "error": {
+    "code": 404,
+    "message": "This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+    "status": "NOT_FOUND"
+  }
+}
+
+
+GRADE: [ ] Pass  [ ] Fail
+NOTES:
+
+----------------------------------------------------------------------
+PROMPT 9/10 | STATUS: ERROR | TIME: 0.10s
+QUESTION:
+What network interfaces are available on host-a?
+
+TOOLS CALLED:
+  (none)
+
+AGENT RESPONSE:
+Error while generating output:
+litellm.NotFoundError: GeminiException - {
+  "error": {
+    "code": 404,
+    "message": "This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+    "status": "NOT_FOUND"
+  }
+}
+
+
+GRADE: [ ] Pass  [ ] Fail
+NOTES:
+
+----------------------------------------------------------------------
+PROMPT 10/10 | STATUS: ERROR | TIME: 0.08s
+QUESTION:
+What network interfaces are available on host-b?
+
+TOOLS CALLED:
+  (none)
+
+AGENT RESPONSE:
+Error while generating output:
+litellm.NotFoundError: GeminiException - {
+  "error": {
+    "code": 404,
+    "message": "This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+    "status": "NOT_FOUND"
+  }
+}
+
+
+GRADE: [ ] Pass  [ ] Fail
+NOTES:
+

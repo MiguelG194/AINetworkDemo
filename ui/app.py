@@ -3,18 +3,20 @@ from tkinter import ttk
 from connections.mock_machine import MockMachine
 from ui.agent_tab import AgentTab
 from ui.devices_tab import DevicesTab
+from ui.models_tab import ModelsTab
 
 
 class AIAgentApp(tk.Tk):
-    def __init__(self, db, machine_manager, agent_service, on_devices_changed):
+    def __init__(self, db, machine_manager, agent_service, on_devices_changed, on_model_changed):
         super().__init__()
         self.machine_manager = machine_manager
         self.agent_service = agent_service
         self.on_devices_changed = on_devices_changed
+        self.on_model_changed = on_model_changed
 
         self.title("AI Agent & Device Manager")
-        self.geometry("950x620")
-        self.minsize(800, 500)
+        self.geometry("980x640")
+        self.minsize(820, 520)
 
         style = ttk.Style(self)
         if "clam" in style.theme_names():
@@ -39,6 +41,7 @@ class AIAgentApp(tk.Tk):
         self.frames = {
             "Agent": AgentTab(content, agent_service),
             "Devices": DevicesTab(content, db, machine_manager, on_devices_changed),
+            "Models": ModelsTab(content, db, self._handle_model_changed),
         }
         for frame in self.frames.values():
             frame.grid(row=0, column=0, sticky="nsew")
@@ -62,7 +65,7 @@ class AIAgentApp(tk.Tk):
         sidebar.grid_propagate(False)
 
         self.nav_buttons = {}
-        for tab_name in ("Agent", "Devices"):
+        for tab_name in ("Agent", "Devices", "Models"):
             btn = tk.Button(
                 sidebar, text=f"  {tab_name}", font=("Segoe UI", 11),
                 bg="#334155", fg="#f1f5f9", bd=0, anchor="w", padx=16, pady=10,
@@ -120,6 +123,10 @@ class AIAgentApp(tk.Tk):
             f"System: Switched to {details}. Active hosts: {hosts}\n\n"
         )
 
+    def _handle_model_changed(self):
+        active_info = self.on_model_changed()
+        self.frames["Agent"].append_output(f"System: Active model switched to {active_info}.\n\n")
+
     def show_frame(self, name):
         for tab_name, btn in self.nav_buttons.items():
             btn.configure(
@@ -128,6 +135,8 @@ class AIAgentApp(tk.Tk):
             )
         if name == "Devices":
             self.frames["Devices"].refresh_device_list()
+        elif name == "Models":
+            self.frames["Models"].refresh_model_list()
         self.frames[name].tkraise()
 
     def _on_close(self):

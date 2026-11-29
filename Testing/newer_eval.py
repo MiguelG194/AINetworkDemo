@@ -1,8 +1,11 @@
+import argparse
 from datetime import datetime
 from pathlib import Path
+import re
 import time
 
 from agent.agent_service import AgentService
+from agent.model_config import create_model
 from connections.machine_manager import MachineFactory, MachineManager
 
 
@@ -46,7 +49,39 @@ SCENARIO_FILES = {
     "different_subnets": "subnet_misconfiguration.txt",
 }
 
-OUTPUT_DIR = Path("evaluation_results")
+
+def parse_args():
+    parser = argparse.ArgumentParser(description="Evaluate the network troubleshooting agent.")
+    parser.add_argument(
+        "--model",
+        default="ollama_chat/qwen2.5-coder:3b",
+        help="Ollama ('ollama_chat/...') or Gemini ('gemini/...') model ID",
+    )
+    parser.add_argument(
+        "--api-base",
+        default=None,
+        help="Optional local Ollama API URL (default: http://localhost:11434)",
+    )
+    parser.add_argument(
+        "--scenario", "--scenarios",
+        dest="scenarios",
+        nargs="+",
+        choices=list(SCENARIO_FILES.keys()),
+        default=list(SCENARIO_FILES.keys()),
+        help="Scenario(s) to run (default: all)",
+    )
+    parser.add_argument(
+        "--lines", "--limit", "-n",
+        dest="lines",
+        type=int,
+        default=None,
+        help="Number of prompt lines to run per scenario (default: all)",
+    )
+
+    args = parser.parse_args()
+    if args.lines is not None and args.lines < 1:
+        parser.error("--lines must be at least 1.")
+    return args
 
 
 def extract_tool_trace(agent) -> list[str]:
@@ -69,7 +104,12 @@ def extract_tool_trace(agent) -> list[str]:
 # ========================================================
 
 def main():
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    args = parse_args()
+    selected_prompts = prompts[:args.lines] if args.lines else prompts
+
+    safe_model_name = re.sub(r"[^a-zA-Z0-9._-]", "_", args.model)
+    output_dir = Path("evaluation_results") / safe_model_name
+    output_dir.mkdir(parents=True, exist_ok=True)
 
     factory = MachineFactory(ssh_cls=None)
     machine_manager = MachineManager(
@@ -78,33 +118,38 @@ def main():
         mode="mock",
         scenario="normal",
     )
-    agent_service = AgentService(machine_manager)
 
-    total_evaluations = len(SCENARIO_FILES) * len(prompts)
+    model = create_model(model_id=args.model, api_base=args.api_base)
+    agent_service = AgentService(machine_manager, model=model)
+
+    total_evaluations = len(args.scenarios) * len(selected_prompts)
     evaluation_count = 0
 
     try:
-        for scenario, filename in SCENARIO_FILES.items():
+        for scenario in args.scenarios:
+            filename = SCENARIO_FILES[scenario]
             machine_manager.set_mode(mode="mock", scenario=scenario)
             agent_service.rebuild_agent()
-            output_path = OUTPUT_DIR / filename
+            output_path = output_dir / filename
 
             print("\n" + "=" * 70)
-            print(f"STARTING SCENARIO: {scenario} -> {output_path}")
+            print(f"MODEL: {args.model} | SCENARIO: {scenario} -> {output_path}")
             print("=" * 70)
 
             with output_path.open("w", encoding="utf-8") as f:
                 f.write("=" * 70 + "\n")
+                f.write(f"MODEL: {args.model}\n")
                 f.write(f"SCENARIO: {scenario}\n")
+                f.write(f"PROMPTS: {len(selected_prompts)}/{len(prompts)}\n")
                 f.write(f"TIMESTAMP: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
                 f.write(f"HOSTS: {', '.join(machine_manager.list_names())}\n")
                 f.write("=" * 70 + "\n\n")
 
-                for prompt_number, prompt in enumerate(prompts, start=1):
+                for prompt_number, prompt in enumerate(selected_prompts, start=1):
                     evaluation_count += 1
                     print(
                         f"\n[{evaluation_count}/{total_evaluations}] "
-                        f"Scenario: {scenario} | Prompt {prompt_number}/{len(prompts)}"
+                        f"Scenario: {scenario} | Prompt {prompt_number}/{len(selected_prompts)}"
                     )
                     print(f"Q: {prompt}")
 
@@ -125,7 +170,10 @@ def main():
                     duration = time.perf_counter() - start_time
 
                     f.write("-" * 70 + "\n")
-                    f.write(f"PROMPT {prompt_number}/{len(prompts)} | STATUS: {status} | TIME: {duration:.2f}s\n")
+                    f.write(
+                        f"PROMPT {prompt_number}/{len(selected_prompts)} | "
+                        f"STATUS: {status} | TIME: {duration:.2f}s\n"
+                    )
                     f.write(f"QUESTION:\n{prompt}\n\n")
                     f.write("TOOLS CALLED:\n")
                     if tool_trace:
@@ -146,7 +194,7 @@ def main():
         machine_manager.disconnect_all()
 
     print("\nALL EVALUATIONS COMPLETED")
-    print(f"Results saved in: {OUTPUT_DIR.resolve()}")
+    print(f"Results saved in: {output_dir.resolve()}")
 
 
 if __name__ == "__main__":

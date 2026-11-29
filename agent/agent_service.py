@@ -1,14 +1,19 @@
-from smolagents import ToolCallingAgent, CodeAgent
+from smolagents import ToolCallingAgent
 from agent.model_config import create_model
 from instructions import main_instruction
 from tools.tool_loader import build_agent_tools
 
 
 class AgentService:
-    def __init__(self, machine_manager):
+    def __init__(self, machine_manager, model=None, max_steps: int = 10):
         self.machine_manager = machine_manager
-        self.model = create_model()
+        self.model = model or create_model()
+        self.max_steps = max_steps
         self.agent = None
+        self.rebuild_agent()
+
+    def set_model(self, model) -> None:
+        self.model = model
         self.rebuild_agent()
 
     def rebuild_agent(self):
@@ -25,19 +30,11 @@ class AgentService:
             tools=tools,
             model=self.model,
             instructions=dynamic_instructions,
-            max_steps=8,
+            max_steps=self.max_steps,
         )
-
-        # self.agent = CodeAgent(
-        #     tools=tools,
-        #     model=self.model,
-        #     instructions=dynamic_instructions,
-        #     max_steps=8,
-        #     verbosity_level=2,
-        # )
 
     def run_prompt(self, prompt: str) -> str:
         if not self.agent:
             self.rebuild_agent()
-        answer = self.agent.run(prompt)
+        answer = self.agent.run(prompt, reset=True)
         return str(answer)

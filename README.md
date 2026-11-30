@@ -1,3 +1,6 @@
+# Linux Network Troubleshooting Agent
+An AI-powered agent that investigates Linux network configurations using remote inspection tools and provides troubleshooting suggestions.
+
 # Running Agent Evaluations
 
 The evaluation script (`Testing/newer_eval.py`) tests the network troubleshooting agent against simulated mock hosts (`host-a` and `host-b`) without launching the GUI or connecting to real SSH VMs.

@@ -32,8 +32,9 @@ def build_agent_tools(machine_manager):
     @tool
     def get_interfaces(host_name: str) -> str:
         """
-        List network interfaces and their operational states on a host.
-        Use to identify interfaces that are UP or DOWN.
+        List network interfaces on a host, including interface names, MAC addresses,
+        MTU, and operatonal states (UP or DOWN).
+        Use to check a host's own MAC address, MTU, or whether an interface is UP/DOWN.
 
         Args:
             host_name: Name of the target host.
@@ -65,8 +66,8 @@ def build_agent_tools(machine_manager):
     @tool
     def get_neighbors(host_name: str) -> str:
         """
-        Inspect IPv4 neighbor entries on a host.
-        Use to identify IP-to-MAC mappings and unusual neighbor states.
+        Inspect IPv4 ARP/neighbor table entries for other hosts on the network.
+        Use to inspect learned remote IP-to-MAC mappings (not the host's own MAC address).
 
         Args:
             host_name: Name of the target host.

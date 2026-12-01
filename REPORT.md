@@ -1,4 +1,4 @@
-# Approach
+# Section 2 - Approach & Evidence
 
 ## Selected Technique
 
@@ -19,7 +19,19 @@ I used a combination of ChatGPT and Google AI Studio to help implement parts of 
 For example, I determined what functionality the agent's tools should expose, which libraries to use, and how different components should interact. AI coding assistants helped generate initial implementations based on these requirements.
 The generated code was not always correct or consistent with my intended design, so I tested the implementations and made changes when necessary. This was particularly useful when developing the graphical interface. I described the functionality and layout I wanted, ran the generated code, and checked whether it behaved as expected.
 
-# System Architecture
+## AI Screenshots
+
+### Tkinter Layout Prompt
+
+![Tkinter Layout Prompt](images/Tkinter%20Layout%20Prompt.png)
+![Tkinter Layout Output](images/Tkinter%20Sample%20Output.png)
+
+### Shared Interface Prompt
+
+![Shared Interface Prompt](images/Shared%20Interface%20Prompt.png)
+![Shared Interface Output](images/Shared%20Interface%20Output.png)
+
+# Section 3 - System Architecture
 
 ## Architecture Diagram
 
@@ -159,11 +171,11 @@ The following table summarizes the different versions of the agent evaluated thr
 |-------------|----------|-------------|---------------------|
 | Milestone 1 | 2026-11-08 | Initial implementation supporting bridge and host troubleshooting. | **4.52 (1.51 /2.00 using old format)** |
 | Milestone 2 (Before) | 2026-11-28 | Simplified troubleshooting scope to focus on communication between two hosts, revised the system prompt, and introduced mock machines. | **4.08** |
-| Milestone 2 (After) | 2026-11-28 | Improved system prompt, refined tool descriptions, and adjusted agent configuration based on evaluation results. | TBD |
+| Milestone 2 (After) | 2026-11-30 | Improved system prompt, refined tool descriptions, and adjusted agent configuration based on evaluation results. | **5.06** |
 
 **Note: Milestone 1's score is higher than Milestone 2 (before) because I included the score from Gemini. Without it, it drops to 3.78**
 
-### Milestone 2 Evaluation Breakdown
+### Milestone 2 (Before) Evaluation Breakdown
 
 For Milestone 2, the agent was evaluated using 22 prompts across three different network scenarios, resulting in 66 evaluation examples.
 
@@ -177,3 +189,16 @@ Each metric was scored from 0–2 points, giving each example a maximum score of
 | **Overall** | **66** | **1.42** | **1.24** | **1.42** | **4.08** |
 
 *Scores represent average points per prompt. The overall score is calculated out of 6.*
+
+### Milestone 2 (After) Evaluation Breakdown
+
+| **Scenario** | **Prompts** | **Tool Usage** | **Justification** | **Final Answer** | **Overall** |
+|--------------|-------------|----------------|------------------|------------------|-------------|
+| `interfaces_down` | 22 | 1.64 | 1.50 | 1.59 | 4.73 |
+| `normal` | 22 | 1.77 | 1.64 | 1.82 | 5.23 |
+| `different_subnets` | 22 | 1.77 | 1.64 | 1.82 | 5.23 |
+| **Overall** | **66** | **1.73** | **1.59** | **1.74** | **5.06** |
+
+*Scores represent average points per prompt. The overall score is calculated out of 6.*
+
+After looking at the results for the evaluation of milestone 2, I looked into improving the system prompt and tool descriptions. By doing so, I was able to make the output more consistent, and I got an improved score. For another evaluation, I might want to ask it harder questions because some of these were basic tool calls. However, the agent was struggling just to call the correct tools in the beginning of the project, so it is already doing way better.

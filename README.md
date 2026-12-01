@@ -1,6 +1,46 @@
 # Linux Network Troubleshooting Agent
 An AI-powered agent that investigates Linux network configurations using remote inspection tools and provides troubleshooting suggestions.
 
+---
+
+# Installation
+
+1. **Navigate to the project root directory (`AgentUITest`)** and create a virtual environment *(recommended)*:
+
+   ```bash
+   python -m venv venv
+   ```
+
+2. **Activate the virtual environment:**
+
+   **PowerShell (Windows):**
+   ```powershell
+   .\venv\Scripts\Activate.ps1
+   ```
+
+   **macOS / Linux:**
+   ```bash
+   source venv/bin/activate
+   ```
+
+3. **Install the required Python packages:**
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+---
+
+# Running the Application
+
+From the project root directory (with your virtual environment activated):
+
+```bash
+python main.py
+```
+
+---
+
 # Running Agent Evaluations
 
 The evaluation script (`Testing/newer_eval.py`) tests the network troubleshooting agent against simulated mock hosts (`host-a` and `host-b`) without launching the GUI or connecting to real SSH VMs.
@@ -103,6 +143,7 @@ Each prompt entry logs:
 
 ## Troubleshooting
 
+- **`ModuleNotFoundError` / missing package errors**: Make sure your virtual environment is activated, you ran `pip install -r requirements.txt`, and you are executing evaluation scripts from the project root using `python -m Testing.newer_eval`.
 - **`GEMINI_API_KEY environment variable is not set`**: Set `$env:GEMINI_API_KEY` (PowerShell) or `export GEMINI_API_KEY` (bash/zsh) in the same terminal session before running.
 - **`503 UNAVAILABLE` from Gemini**: Temporary high demand on Google's servers. Retry after a moment or use a stable model.
 - **Ollama connection error**: Verify Ollama is running and reachable at `http://localhost:11434` (or pass `--api-base`).
